@@ -1,0 +1,218 @@
+/* Custom Styles & Animation Logic */
+body {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease;
+}
+
+/* Glassmorphism Navigation */
+.glass-nav {
+  background: rgba(10, 10, 10, 0.85); /* Slightly darker for better contrast */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Hero Slider Transitions */
+.slide-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  transform: scale(1.02); /* Reduced scale for subtler effect */
+}
+
+.slide-container.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 10;
+}
+
+/* Text Entrance Animations within Slide */
+.active .hero-title {
+  animation: slideUp 0.8s 0.2s forwards ease-out;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.active .hero-role {
+  animation: slideUp 0.8s 0.3s forwards ease-out;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.active .hero-desc {
+  animation: slideUp 0.8s 0.4s forwards ease-out;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.active .hero-stats {
+  animation: slideUp 0.8s 0.5s forwards ease-out;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.active .hero-img {
+  animation: fadeInRight 1s 0.2s forwards ease-out;
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scroll Animations (Pop out from left/right) */
+.reveal {
+  opacity: 0;
+  transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal-left {
+  transform: translateX(-50px);
+}
+
+.reveal-right {
+  transform: translateX(50px);
+}
+
+.reveal-up {
+  transform: translateY(40px);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Skills Ticker Animation */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.ticker {
+  display: inline-block;
+  animation: ticker 40s linear infinite; /* Slowed down for readability */
+}
+
+.ticker-item {
+  display: inline-block;
+  padding: 0 3rem;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Custom Form Inputs */
+.form-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.3);
+  outline: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Blob Background Gradient */
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+  opacity: 0.3;
+  transition: background 1s ease;
+}
+
+/* Section Transition Fade */
+.fade-content {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.fade-content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Timeline Styles */
+.timeline-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -5px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+  transition: background 0.3s ease;
+}
+
+.timeline-card {
+  margin-left: 0;
+}
+
+/* Responsive Overrides */
+@media (min-width: 768px) {
+  .timeline-card {
+    margin-left: 2rem;
+  }
+}

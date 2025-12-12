@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Portfolio</title>
+  <!-- Tailwind CSS for Layout Utility -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Linking CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+          },
+          colors: {
+            dark: '#0a0a0a',
+            card: '#171717',
+            primary: '#ffffff',
+            accent1: '#FF4D4D', // Red for Designer
+            accent2: '#4D79FF', // Blue for Dev
+            accent3: '#00D26A', // Green for PM
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="antialiased selection:bg-white selection:text-black bg-dark text-white overflow-x-hidden">
+
+  <!-- Navigation -->
+  <nav class="glass-nav fixed w-full top-0 z-50 transition-all duration-300 h-20 flex items-center">
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <div class="flex-shrink-0">
+          <!-- Added ID 'brand-name' for dynamic updates -->
+          <a href="#" class="font-display font-bold text-2xl tracking-tighter uppercase relative z-50">
+            <span id="brand-name">TRIAD</span><span class="text-gray-500">.</span>
+          </a>
+        </div>
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <a href="#hero"
+              class="hover:text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Team</a>
+            <a href="#skills"
+              class="hover:text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Skills</a>
+            <a href="#education"
+              class="hover:text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Education</a>
+            <a href="#services"
+              class="hover:text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
+            <a href="#contact"
+              class="hover:text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+          </div>
+        </div>
+        <div class="hidden md:block">
+          <a class="border border-white/20 hover:bg-white hover:text-black transition-all px-6 py-2 rounded-full text-sm font-medium"
+            href="#contact">Let's Talk</a>
+        </div>
+        <!-- Mobile menu button -->
+        <div class="-mr-2 flex md:hidden">
+          <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+            class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="hidden md:hidden bg-black/95 absolute top-20 left-0 w-full border-b border-white/10" id="mobile-menu">
+      <div class="px-4 pt-4 pb-6 space-y-2 sm:px-3">
+        <a href="#hero" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800">Team</a>
+        <a href="#skills"
+          class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800">Skills</a>
+        <a href="#education"
+          class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800">Education</a>
+        <a href="#services"
+          class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800">Services</a>
+        <a href="#contact"
+          class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Slider System) -->
+  <section id="hero" class="relative min-h-screen w-full flex pt-8">
+
+    <!-- Dynamic Background Blob -->
+    <div id="hero-blob"
+      class="gradient-orb w-[500px] h-[500px] top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+
+    <!-- Navigation Arrows -->
+    <button id="prevBtn"
+      class="hidden md:block absolute left-8 top-1/2 -translate-y-1/2 z-40 text-white/50 hover:text-white transition-all hover:scale-110 p-4 border border-white/10 rounded-full bg-black/20 backdrop-blur-sm">
+      <i class="fas fa-arrow-left text-xl"></i>
+    </button>
+    <button id="nextBtn"
+      class="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 z-40 text-white/50 hover:text-white transition-all hover:scale-110 p-4 border border-white/10 rounded-full bg-black/20 backdrop-blur-sm">
+      <i class="fas fa-arrow-right text-xl"></i>
+    </button>
+
+    <!-- Mobile Navigation Arrows (Positioned nicely above stats) -->
+    <div class="md:hidden absolute bottom-[5%] right-6 z-40 flex gap-4">
+      <button id="prevBtnMobile"
+        class="text-white/70 p-3 w-12 h-12 flex items-center justify-center border border-white/10 rounded-full bg-black/40 backdrop-blur-md active:scale-95"><i
+          class="fas fa-arrow-left"></i></button>
+      <button id="nextBtnMobile"
+        class="text-white/70 p-3 w-12 h-12 flex items-center justify-center border border-white/10 rounded-full bg-black/40 backdrop-blur-md active:scale-95"><i
+          class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <!-- Slider Wrapper -->
+    <div id="slider-wrapper" class="w-full h-full relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Slide 1: The Designer -->
+      <!-- Flex column reverse puts image visually on top on mobile, text bottom -->
+      <div
+        class="slide-container active flex flex-col-reverse md:flex-row items-center justify-between min-h-screen md:h-full pt-28 md:pt-0 pb-12 md:pb-0"
+        data-color="#FF4D4D" data-index="0">
+
+        <!-- Text Content -->
+        <div class="w-full md:w-1/2 flex flex-col justify-center space-y-4 md:space-y-6 z-20 mt-8 md:mt-0">
+          <div class="hero-role uppercase tracking-[0.3em] text-xs font-bold text-[#FF4D4D] mb-2">Lead Penetration
+            Tester
+          </div>
+
+          <h1 id="hero-title-0"
+            class="hero-title font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-none tracking-tight">
+            Fahim <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Islam.</span>
+          </h1>
+
+          <p
+            class="hero-desc text-gray-400 text-sm sm:text-base md:text-xl max-w-lg font-light leading-relaxed pr-0 md:pr-10">
+            Blending cybersecurity curiosity with marketing expertise, Fahim explores offensive security, CTF
+            challenges, and
+            digital growth strategies—delivering both technical insight and business impact.
+          </p>
+
+          <div class="hero-stats flex flex-wrap gap-6 md:gap-8 pt-6 border-t border-white/10 w-full md:w-max">
+            <div>
+              <span class="block text-xl md:text-2xl font-bold">3+</span>
+              <span class="text-[10px] md:text-xs text-gray-500 uppercase">Years Exp</span>
+            </div>
+            <div>
+              <span class="block text-xl md:text-2xl font-bold">140+</span>
+              <span class="text-[10px] md:text-xs text-gray-500 uppercase">Bugs</span>
+            </div>
+            <div>
+              <span class="block text-xl md:text-2xl font-bold">Awwards</span>
+              <span class="text-[10px] md:text-xs text-gray-500 uppercase">Winner</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Content -->
+        <div class="w-full md:w-1/2 h-[45vh] md:h-[600px] flex items-center justify-center relative z-10 md:pl-10">
+          <div class="hero-img relative w-full h-full flex justify-center items-center">
+            <!-- Mobile fade overlay -->
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0a] z-20 md:hidden opacity-80">
+            </div>
+
+            <img src="images/fahim.jpeg" alt="Designer"
+              class="object-cover object-top h-full w-full rounded-2xl grayscale-[70%] hover:grayscale-0 transition-all duration-700 shadow-2xl shadow-red-900/20">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: The Developer -->
+      <div
+        class="slide-container flex flex-col-reverse md:flex-row items-center justify-between min-h-screen md:h-full pt-28 md:pt-0 pb-12 md:pb-0"
+        data-color="#4D79FF" data-index="1">
+
+        <div class="w-full md:w-1/2 flex flex-col justify-center space-y-4 md:space-y-6 z-20 mt-8 md:mt-0">
+          <div class="hero-role uppercase tracking-[0.3em] text-xs font-bold text-[#4D79FF] mb-2">Senior Shopify Dev
+          </div>
+
+          <h1 id="hero-title-1"
+            class="hero-title font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-none tracking-tight">
+            MD <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Sadit.</span>
+          </h1>
+
+          <p
+            class="hero-desc text-gray-400 text-sm sm:text-base md:text-xl max-w-lg font-light leading-relaxed pr-0 md:pr-10">
+            Building high-converting Shopify stores, Sadit specializes in theme development, GMC issue resolution, and
+            seamless
+            e-commerce optimization that drives measurable results.
+          </p>
+
+          <div class="hero-stats flex flex-wrap gap-6 md:gap-8 pt-6 border-t border-white/10 w-full md:w-max">
+            <div>
+              <span class="block text-xl md:text-2xl font-bold">GMC</span>
+              <span class="text-[10px] md:text-xs text-gray-500 uppercase">Specialist</span>
+            </div>
+            <div>
+              <span class="block text-xl md:text-2xl font-bold">99.9%</span>
+              <span class="text-[10px] md:text-xs text-gray-500 uppercase">Uptime</span>
+            </div>
+            <div>
+              <span class="block text-xl md:text-2xl font-bold">Shopify</span>
+              <span class="text-[10px] md:text-xs text-gray-500 uppercase">Expert</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full md:w-1/2 h-[45vh] md:h-[600px] flex items-center justify-center relative z-10 md:pl-10">
+          <div class="hero-img relative w-full h-full flex justify-center items-center">
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0a] z-20 md:hidden opacity-80">
+            </div>
+            <img src="images/sadit.jpeg" alt="Developer"
+              class="object-cover object-top h-full w-full rounded-2xl grayscale-[70%] hover:grayscale-0 transition-all duration-700 shadow-2xl shadow-blue-900/20">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: The Strategist -->
+      <div
+        class="slide-container flex flex-col-reverse md:flex-row items-center justify-between min-h-screen md:h-full pt-28 md:pt-0 pb-12 md:pb-0"
+        data-color="#00D26A" data-index="2">
+
+        <div class="w-full md:w-1/2 flex flex-col justify-center space-y-4 md:space-y-6 z-20 mt-8 md:mt-0">
+          <div class="hero-role uppercase tracking-[0.3em] text-xs font-bold text-[#00D26A] mb-2">Business Strategist
+          </div>
+
+          <h1 id="hero-title-2"
+            class="hero-title font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-none tracking-tight">
+            MD <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Siam.</span>
+          </h1>
+
+          <p
+            class="hero-desc text-gray-400 text-sm sm:text-base md:text-xl max-w-lg font-light leading-relaxed pr-0 md:pr-10">
+            Combining market analysis with strategic leadership, Siam navigates financial trading, risk management, and
+            business
+            development to create data-driven, sustainable growth solutions.
+          </p>
+
+          <div class="hero-stats flex flex-wrap gap-6 md:gap-8 pt-6 border-t border-white/10 w-full md:w-max">
+            <div>
+              <span class="block text-xl md:text-2xl font-bold">10M+</span>
+              <span class="text-[10px] md:text-xs text-gray-500 uppercase">Customers</span>
+            </div>
+            <div>
+              <span class="block text-xl md:text-2xl font-bold">MBA</span>
+              <span class="text-[10px] md:text-xs text-gray-500 uppercase">Education</span>
+            </div>
+            <div>
+              <span class="block text-xl md:text-2xl font-bold">Business</span>
+              <span class="text-[10px] md:text-xs text-gray-500 uppercase">Mastery</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full md:w-1/2 h-[45vh] md:h-[600px] flex items-center justify-center relative z-10 md:pl-10">
+          <div class="hero-img relative w-full h-full flex justify-center items-center">
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0a] z-20 md:hidden opacity-80">
+            </div>
+            <img src="images/siam.jpeg" alt="Manager"
+              class="object-cover object-top h-full w-full rounded-2xl grayscale-[70%] hover:grayscale-0 transition-all duration-700 shadow-2xl shadow-green-900/20">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide Indicator (Lines) -->
+      <div class="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 flex gap-4 z-40">
+        <div class="indicator w-12 h-1 bg-white rounded-full transition-all duration-300 opacity-100" id="ind-0"></div>
+        <div class="indicator w-12 h-1 bg-white rounded-full transition-all duration-300 opacity-20" id="ind-1"></div>
+        <div class="indicator w-12 h-1 bg-white rounded-full transition-all duration-300 opacity-20" id="ind-2"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Dynamic Section Wrapper -->
+  <div id="dynamic-content-area">
+    <!-- SKILLS SECTION -->
+    <section id="skills"
+      class="py-20 md:py-24 bg-[#0F0F0F] border-t border-b border-white/5 relative overflow-hidden transition-colors duration-500">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 flex flex-col md:flex-row items-start md:items-center justify-between">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-300">Proficiency & <br> <span
+            class="text-white">Tool
+            Stacks</span></h2>
+        <div class="h-[1px] bg-white/10 flex-grow ml-0 md:ml-8 mt-4 md:mt-0 w-full md:w-auto"></div>
+      </div>
+
+      <div id="skills-container" class="fade-content visible">
+        <!-- Dynamic Content Injected Here -->
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="py-20 md:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="reveal reveal-up mb-16 text-center">
+        <h2 class="font-display text-3xl md:text-5xl font-bold">Education Timeline</h2>
+        <div class="w-24 h-1 bg-white mx-auto mt-6 mb-4"></div>
+        <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-base" id="education-subtitle">Academic journey and
+          certifications.</p>
+      </div>
+
+      <div id="education-timeline" class="relative pl-0 md:pl-8 fade-content visible max-w-4xl mx-auto">
+        <!-- Vertical Line -->
+        <div class="timeline-line bg-white/10 hidden md:block"></div>
+        <!-- Dynamic Content Injected Here -->
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 md:py-32 bg-[#0F0F0F] relative overflow-hidden transition-colors duration-500">
+      <div
+        class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#1a1a1a] to-transparent pointer-events-none">
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal reveal-up mb-16">
+          <h2 class="font-display text-3xl md:text-5xl font-bold text-center">Services Offered</h2>
+        </div>
+
+        <div id="services-container"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 fade-content visible">
+          <!-- Dynamic Content Injected Here -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Call to Action / Contact -->
+  <section id="contact" class="pt-24 pb-12 px-4 relative bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row gap-12 lg:gap-20 items-start">
+
+      <!-- Left Side: Dynamic Contact Info -->
+      <div class="w-full md:w-1/2 reveal reveal-left text-left sticky top-24">
+        <h2 class="font-display text-5xl md:text-7xl font-bold mb-6">Ready to <br> build?</h2>
+        <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-md leading-relaxed">Reach out directly to discuss your
+          vision. I am available for
+          freelance work and consulting.</p>
+
+        <div class="flex flex-col gap-6 mt-4" id="contact-info">
+          <!-- Dynamic Contact Details -->
+        </div>
+      </div>
+
+      <!-- Right Side: Contact Form -->
+      <div class="w-full md:w-1/2 reveal reveal-right w-full">
+        <!-- ADDED ID 'contact-form-box' is already here -->
+        <form
+          class="bg-[#171717] p-6 md:p-10 rounded-2xl border border-white/5 space-y-6 shadow-2xl transition-all duration-500 w-full"
+          id="contact-form-box">
+          <h3 class="text-xl font-bold mb-4 text-white/80" id="form-header">Message</h3>
+
+          <!-- Status Message Container (Hidden by default) -->
+          <div id="status-message" class="hidden p-4 rounded-lg text-sm font-medium"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="text-xs uppercase tracking-wider font-semibold text-gray-500">Name</label>
+              <!-- Added ID -->
+              <input id="contact-name" type="text" class="form-input w-full p-4 rounded-lg text-white text-sm"
+                placeholder="Your Name">
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs uppercase tracking-wider font-semibold text-gray-500">Email</label>
+              <!-- Added ID -->
+              <input id="contact-email" type="email" class="form-input w-full p-4 rounded-lg text-white text-sm"
+                placeholder="your@email.com">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs uppercase tracking-wider font-semibold text-gray-500">Subject</label>
+            <!-- Added ID -->
+            <select id="contact-subject"
+              class="form-input w-full p-4 rounded-lg text-white appearance-none cursor-pointer text-sm">
+              <option class="bg-black">Project Inquiry</option>
+              <option class="bg-black">Recruitment</option>
+              <option class="bg-black">Consultation</option>
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs uppercase tracking-wider font-semibold text-gray-500">Message</label>
+            <!-- Added ID -->
+            <textarea id="contact-message" rows="4" class="form-input w-full p-4 rounded-lg text-white text-sm"
+              placeholder="Tell me about your project..."></textarea>
+          </div>
+
+          <!-- Changed type to button, but added ID for JS listener -->
+          <button type="button" id="submit-btn"
+            class="w-full bg-white text-black font-bold py-4 rounded-lg hover:bg-gray-200 transition-colors flex justify-center items-center gap-2 group text-sm uppercase tracking-wide">
+            <span id="btn-text">Send Message</span> <i
+              class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Decorative footer elements -->
+    <footer
+      class="max-w-7xl mx-auto border-t border-white/10 mt-16 pt-8 px-4 sm:px-6 lg:px-8 flex flex-col-reverse md:flex-row justify-between items-center text-gray-600 text-sm gap-4 md:gap-0">
+      <div class="text-center md:text-left">&copy; 2025 Group-Project. All Rights Reserved.</div>
+      <!-- Added ID 'footer-socials' for dynamic updates -->
+      <div class="flex gap-8" id="footer-socials">
+        <!-- Dynamic Links Injected Here -->
+        <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+        <a href="#" class="hover:text-white transition-colors">Twitter</a>
+        <a href="#" class="hover:text-white transition-colors">Instagram</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Core JS Logics -->
+  <script src="index.js"></script>
+
+  <!-- Firebase Contact Logic (New) -->
+  <script type="module" src="contact.js"></script>
+
+</body>
+
+</html>
